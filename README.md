@@ -6,7 +6,9 @@ Static site: `index.html` + `styles.css` + `script.js`. No build step.
 
 ## Lead storage
 
-Form inserts into the shared AdaptLend Supabase `leads` table (insert-only RLS, publishable key in `script.js`). Attribution: `matched_product` suffix `— TravelNurseMortgage`. Note: this form stores employment type in `income` (agency-w2 / 1099 / staff-w2 / mixed) and work history in `docs` (under-1yr / 1-2yrs / 2plus-yrs); `property` defaults to "primary".
+Form inserts into the shared AdaptLend Supabase `leads` table (insert-only RLS, publishable key in `script.js`). Attribution: `matched_product` suffix `— TravelNurseMortgage`. Borrower welcome email goes out via the deployed `send-welcome-sites` edge function.
+
+LO notification + Bonzo: `supabase/lead-notify.sql` adds a trigger on `leads` that emails each new lead to the LO (Resend via pg_net) and POSTs it to the Bonzo event hook. Run it once in the shared project's SQL editor, then set the `resend_api_key` and `bonzo_webhook_url` Vault secrets (instructions in the file). Covers every site sharing the table.
 
 ## Deploy
 
@@ -16,4 +18,3 @@ Same GitHub Pages pattern: push, enable Pages from `main` root (CNAME in place),
 
 - Brand of the AdaptLend service (Honest Casa LLC, NMLS #1566096, DRE #02022356). Confirm DBA requirements with counsel.
 - Stipend-counting claims are hedged ("with some lenders, when documented") and the footer carries a not-tax-advice disclaimer for tax-home content — keep both.
-- No welcome email wired; success screen mentions email — wire or soften before heavy traffic.
