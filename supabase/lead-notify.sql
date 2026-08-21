@@ -93,59 +93,152 @@ begin
   );
 end $$;
 
+-- ---------- answer-code → human label ----------
+-- Every AdaptLend-engine site shares this vocabulary. Unknown values fall
+-- through as-is so a site with custom answers still reads fine.
+create or replace function public.lead_label(p_cat text, p_val text)
+returns text language sql immutable as $$
+  select coalesce(case p_cat
+    when 'goal' then case p_val
+      when 'cashout' then 'Pull cash out of home'
+      when 'heloc' then 'HELOC / HELOAN'
+      when 'buy' then 'Buy a home'
+      when 'refi' then 'Refinance rate or term'
+      when 'exploring' then 'Just exploring options' end
+    when 'income' then case p_val
+      when 'business' then 'Self-employed / business owner'
+      when 'retired' then 'Retired, living off savings'
+      when 'rentals' then 'Rental property income'
+      when 'w2' then 'W-2 paycheck'
+      when 'complicated' then 'Complicated income' end
+    when 'docs' then case p_val
+      when 'statements' then 'Bank statements (12-24 mo)'
+      when 'assets' then 'Savings & investments'
+      when 'rent' then 'Property rent covers it'
+      when 'taxes' then 'Full tax returns'
+      when 'talk' then 'Wants to discuss' end
+    when 'credit' then case p_val
+      when 'great' then 'Great'
+      when 'good' then 'Pretty good'
+      when 'bumps' then 'A few bumps'
+      when 'event' then 'Major event (BK / foreclosure)'
+      when 'unsure' then 'Not sure' end
+    when 'property' then case p_val
+      when 'house' then 'Single-family house'
+      when 'condo' then 'Condo'
+      when 'investment' then 'Investment property'
+      when 'unusual' then 'Unusual property (condotel, mixed-use, land…)'
+      when 'none' then 'Not found yet' end
+    when 'amount' then case p_val
+      when 'small' then 'Under $300K'
+      when 'medium' then '$300K – $700K'
+      when 'large' then '$700K – $1.5M'
+      when 'jumbo' then 'Over $1.5M' end
+  end, p_val, '—')
+$$;
+
+-- ---------- site → profession + domain ----------
+-- Site name comes from the matched_product suffix ("… — TravelNurseMortgage");
+-- AdaptLend's own form has no suffix. Domain is lower(site) + '.com' for all.
+create or replace function public.lead_site_info(p_site text, out profession text, out domain text)
+language sql immutable as $$
+  select case p_site
+    when 'TravelNurseMortgage' then 'Travel Nurse'
+    when 'LoansForAttorneys' then 'Attorney'
+    when 'LoansForDevelopers' then 'Developer'
+    when 'LoansForElectricians' then 'Electrician'
+    when 'LoansForFreelancers' then 'Freelancer'
+    when 'LoansForPlumbers' then 'Plumber'
+    when 'LoansForRealtors' then 'Realtor'
+    when 'LoansForSurgeons' then 'Surgeon'
+    when 'RetiredHomeLoans' then 'Retiree'
+    when 'RetiredRefi' then 'Retiree'
+    end,
+    lower(p_site) || '.com'
+$$;
+
+-- one <tr> of the lead card, value html-escaped
+create or replace function public.lead_row(k text, v text)
+returns text language sql immutable as $$
+  select '<tr><td style="padding:7px 14px;color:#64748b;font-size:13px;white-space:nowrap">' || k ||
+         '</td><td style="padding:7px 14px;color:#0f172a;font-size:14px;font-weight:600">' ||
+         coalesce(nullif(replace(replace(v, '&', '&amp;'), '<', '&lt;'), ''), '—') ||
+         '</td></tr>'
+$$;
+
 -- ---------- trigger: every new lead → LO email + Bonzo ----------
 create or replace function public.on_new_lead()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare
-  -- site name comes from the matched_product suffix, e.g. "… — TravelNurseMortgage"
   v_site text := coalesce(nullif(split_part(coalesce(new.matched_product, ''), ' — ', 2), ''), 'AdaptLend');
+  v_product text := coalesce(nullif(split_part(coalesce(new.matched_product, ''), ' — ', 1), ''), '—');
+  v_prof text;
+  v_domain text;
+  v_source text;
 begin
+  select profession, domain into v_prof, v_domain from public.lead_site_info(v_site);
+  v_source := coalesce(nullif(concat_ws(' / ', nullif(new.utm_source, ''), nullif(new.utm_medium, ''), nullif(new.utm_campaign, '')), ''), 'direct');
+
   perform public.send_email(
     'malloo@westcapitallending.com',
-    'LEAD (' || v_site || '): ' || new.first_name || ' ' || new.last_name ||
-      ' — ' || coalesce(split_part(new.matched_product, ' — ', 1), '?'),
-    '<div style="font-family:sans-serif;max-width:560px">' ||
-    '<h3>New lead — ' || v_site || '</h3>' ||
-    '<p><b>' || new.first_name || ' ' || new.last_name || '</b><br>' ||
-    new.email || ' · ' || new.phone || '<br>DOB: ' || coalesce(new.dob::text, '?') || '</p>' ||
-    '<p>' || new.street || coalesce(' ' || nullif(new.unit, ''), '') || '<br>' ||
-    new.city || ', ' || new.state || ' ' || new.zip || '</p>' ||
-    '<p>Matched: <b>' || coalesce(new.matched_product, '?') || '</b><br>' ||
-    'Goal: ' || coalesce(new.goal, '?') || ' · Income: ' || coalesce(new.income, '?') ||
-    ' · Docs: ' || coalesce(new.docs, '?') || '<br>' ||
-    'Credit: ' || coalesce(new.credit, '?') || ' · Property: ' || coalesce(new.property, '?') ||
-    ' · Amount: ' || coalesce(new.amount, '?') || '</p>' ||
-    '<p style="color:#777;font-size:12px">Source: ' || coalesce(nullif(new.utm_source, ''), 'direct') ||
-    coalesce(' / ' || nullif(new.utm_campaign, ''), '') ||
-    coalesce(' · ref: ' || nullif(new.referrer, ''), '') ||
-    coalesce(' · landed: ' || nullif(new.landing_page, ''), '') || '</p>' ||
-    '</div>',
+    'New ' || coalesce(v_prof || ' ', '') || 'Lead: ' || new.first_name || ' ' || new.last_name ||
+      ' — ' || v_product || ' (' || new.state || ')',
+    '<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto">' ||
+    '<div style="background:#10182d;border-radius:12px 12px 0 0;padding:18px 24px">' ||
+      '<span style="color:#fff;font-size:18px;font-weight:800">' || v_site || '</span>' ||
+      '<span style="float:right;color:#34d399;font-size:13px;font-weight:700">NEW LEAD</span>' ||
+    '</div>' ||
+    '<div style="border:1px solid #e2e8f0;border-top:none;border-radius:0 0 12px 12px;padding:8px 0 16px">' ||
+    '<table style="width:100%;border-collapse:collapse">' ||
+      public.lead_row('Name', new.first_name || ' ' || new.last_name) ||
+      case when v_prof is not null then public.lead_row('Profession', v_prof) else '' end ||
+      public.lead_row('Site', v_site || ' (' || v_domain || ')') ||
+      public.lead_row('Email', new.email) ||
+      public.lead_row('Phone', new.phone) ||
+      public.lead_row('Date of birth', new.dob::text) ||
+      public.lead_row('Address', concat_ws(', ',
+        new.street || coalesce(' ' || nullif(new.unit, ''), ''), new.city, new.state || ' ' || new.zip)) ||
+      public.lead_row('Matched product', v_product) ||
+      public.lead_row('Goal', public.lead_label('goal', new.goal)) ||
+      public.lead_row('Income', public.lead_label('income', new.income)) ||
+      public.lead_row('Docs available', public.lead_label('docs', new.docs)) ||
+      public.lead_row('Credit', public.lead_label('credit', new.credit)) ||
+      public.lead_row('Property', public.lead_label('property', new.property)) ||
+      public.lead_row('Amount', public.lead_label('amount', new.amount)) ||
+      public.lead_row('Source', v_source) ||
+    '</table>' ||
+    '<p style="color:#94a3b8;font-size:11px;padding:8px 14px 0">Landed: ' || v_domain || coalesce(nullif(new.landing_page, ''), '') ||
+    coalesce(' · ref: ' || nullif(new.referrer, ''), '') || '</p>' ||
+    '</div></div>',
     'lead_internal'
   );
 
+  -- Bonzo standard prospect + mortgage fields (docs.getbonzo.com/webhooks/request-body)
   perform public.post_to_bonzo(jsonb_build_object(
-    'kind', 'site_lead',
-    'site', v_site,
     'first_name', new.first_name,
     'last_name', new.last_name,
     'email', new.email,
     'phone', new.phone,
-    'dob', new.dob,
+    'birthday', new.dob,
     'address', new.street || coalesce(' ' || nullif(new.unit, ''), ''),
     'city', new.city,
     'state', new.state,
     'zip', new.zip,
-    'matched_product', new.matched_product,
-    'goal', new.goal,
-    'income', new.income,
-    'docs', new.docs,
-    'credit', new.credit,
-    'property', new.property,
-    'amount', new.amount,
-    'utm_source', new.utm_source,
-    'utm_campaign', new.utm_campaign,
-    'referrer', new.referrer,
-    'landing_page', new.landing_page
+    'loan_type', v_product,
+    'loan_purpose', public.lead_label('goal', new.goal),
+    'credit_score', public.lead_label('credit', new.credit),
+    'property_type', public.lead_label('property', new.property),
+    'property_address', new.street,
+    'property_unit_number', new.unit,
+    'property_city', new.city,
+    'property_state', new.state,
+    'property_zip', new.zip,
+    'lead_source', v_domain || coalesce(' (' || nullif(new.utm_source, '') || ')', ''),
+    'field_1', 'Profession: ' || coalesce(v_prof, '—'),
+    'field_2', 'Requested amount: ' || public.lead_label('amount', new.amount),
+    'field_3', 'Income: ' || public.lead_label('income', new.income),
+    'field_4', 'Docs: ' || public.lead_label('docs', new.docs),
+    'field_5', 'Source: ' || v_source
   ));
 
   return new;
