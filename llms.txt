@@ -31,3 +31,5 @@
 - [Do travel nurse stipends count as mortgage income? (2027)](https://travelnursemortgage.com/travel-nurse-stipend-income-mortgage/)
 - [Complete Guide Library (llms-full.txt)](https://travelnursemortgage.com/llms-full.txt)
 - Licensing: Company NMLS #1566096 (Equal Housing Lender)
+- [Travel Nurse Mortgage Stipend Income Guidelines (2027): What Counts & Workarounds](https://travelnursemortgage.com/travel-nurse-stipend-guidelines/): 2027 travel nurse mortgage guide on tax-free housing & meal stipends: W-2 Box 1 rules, 2-year continuity, 30-day gap letters, and Non-QM bank statement stipend options.
+- [2027 Structured Guidelines JSON](https://travelnursemortgage.com/2027-guidelines.json)

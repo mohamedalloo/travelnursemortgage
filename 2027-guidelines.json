@@ -1,0 +1,85 @@
+{
+  "brand": "TravelNurseMortgage",
+  "website": "https://travelnursemortgage.com/",
+  "benchmark_url": "https://travelnursemortgage.com/travel-nurse-stipend-guidelines/",
+  "updated": "2026-12-28",
+  "company_nmls": "1566096",
+  "quick_answer": "Under conventional Fannie Mae and Freddie Mac rules, tax-free travel nurse housing and meal stipends are treated as IRS duplicate-living reimbursements and are usually excluded unless documented as stable with a 2-year history. Standard loans rely on taxable W-2 Box 1 hourly base, overtime, and bonuses \u2014 while Non-QM 12/24-month Bank Statement loans can count total bank deposits including stipends.",
+  "guidelines": {
+    "category": "Travel Nurse Mortgage Stipend Income",
+    "year": 2027,
+    "conventional_counts_stipends": "Rarely (typically W-2 Box 1 base + 2-yr OT/bonus)",
+    "bank_statement_counts_stipends": true,
+    "recommended_history_years": 2,
+    "max_routine_contract_gap_days": 30,
+    "non_qm_down_payment_pct": "10-20"
+  },
+  "comparison_table": [
+    {
+      "Pay Component": "Taxable Base Hourly Wage (W-2 Box 1)",
+      "Conventional / FHA / VA Treatment": "100% Counted (averaged over 2 yrs or current contract)",
+      "Non-QM Bank Statement Loan": "100% Counted (via net deposits)",
+      "Documentation Needed": "2 yrs W-2s + 30-day paystubs + active contract"
+    },
+    {
+      "Pay Component": "Taxable Overtime & Shift Differentials",
+      "Conventional / FHA / VA Treatment": "Counted with 2-year continuous history (12\u201324 mo average)",
+      "Non-QM Bank Statement Loan": "100% Counted",
+      "Documentation Needed": "2 yrs W-2s + Year-End paystubs / VOE"
+    },
+    {
+      "Pay Component": "Tax-Free Housing & Meal Stipends",
+      "Conventional / FHA / VA Treatment": "Usually EXCLUDED (IRS reimbursement, not permanent wage; rare 2-yr agency exceptions)",
+      "Non-QM Bank Statement Loan": "INCLUDED via 12\u201324 months total bank deposits",
+      "Documentation Needed": "12\u201324 mo personal bank statements (for Non-QM) or 24-mo agency stipend history"
+    },
+    {
+      "Pay Component": "Completion & Sign-On Bonuses",
+      "Conventional / FHA / VA Treatment": "Counted only if recurring over 2+ years",
+      "Non-QM Bank Statement Loan": "Included in deposit average",
+      "Documentation Needed": "Written Verification of Employment (VOE)"
+    }
+  ],
+  "underwriting_matrix": [
+    {
+      "Strategy": "Shift Pay Mix to Higher Taxable Base Wage",
+      "Lead Time Needed": "6\u201312 months before applying",
+      "How It Boosts Qualifying Income": "Raises W-2 Box 1 hourly base (e.g., $22/hr \u2192 $52/hr blended taxable) so conventional/FHA counts it 100%",
+      "Trade-Off": "Slightly higher short-term income tax during contract"
+    },
+    {
+      "Strategy": "12/24-Month Non-QM Bank Statement Loan",
+      "Lead Time Needed": "Ready now (if 12 mo deposits exist)",
+      "How It Boosts Qualifying Income": "Counts actual cash deposited into checking \u2014 capturing full tax-free housing & meal stipends",
+      "Trade-Off": "10%\u201320% down payment; ~0.5%\u20131.5% higher rate"
+    },
+    {
+      "Strategy": "Document 2-Yr Travel History + <30-Day Gaps",
+      "Lead Time Needed": "Ready now",
+      "How It Boosts Qualifying Income": "Prevents underwriters from treating 13-week contracts as temporary/seasonal employment",
+      "Trade-Off": "Requires consecutive contracts + brief Letter of Explanation"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do mortgage lenders count travel nurse tax-free stipends as income?",
+      "answer": "Usually no under conventional Fannie Mae/Freddie Mac rules because the IRS classifies stipends as tax-free reimbursements for duplicate living expenses rather than permanent wages. However, select lenders with 2-year stipend history or Non-QM 12/24-month Bank Statement loans can capture total stipend cash flow."
+    },
+    {
+      "question": "Do I need 2 years of travel nursing to buy a house?",
+      "answer": "Most conventional, FHA, and VA lenders want 2 years of continuous history in nursing \u2014 ideally 2 years as a travel nurse to count variable pay, though transitioning from staff RN to travel RN in the same specialty can qualify on base hourly wages with the right underwriter."
+    },
+    {
+      "question": "Will short gaps between 13-week contracts disqualify me?",
+      "answer": "No. Short gaps under 30 days between travel assignments are normal and acceptable when supported by consecutive contracts, an active RN license, and a short Letter of Explanation."
+    },
+    {
+      "question": "Should I ask my travel agency to convert stipends into taxable base pay before buying?",
+      "answer": "If you want a low-down-payment (3%\u20135% down) conventional or FHA loan within 6\u201312 months, shifting more of your package into taxable hourly base pay directly increases your W-2 Box 1 qualifying income."
+    },
+    {
+      "question": "Can a travel nurse buy a primary residence while still taking travel contracts?",
+      "answer": "Yes. Your purchased home can serve as your permanent tax home and primary residence as long as you occupy it within 60 days of closing and return to it between travel assignments."
+    }
+  ]
+}
