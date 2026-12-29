@@ -1,0 +1,65 @@
+# TravelNurseMortgage — Complete Guide & Tool Library (llms-full.txt)
+Source: https://travelnursemortgage.com/ | Honest Casa LLC NMLS #1566096 | Reviewed by Moh Alloo NMLS #2732105 | Updated 2026-12-28
+
+# TravelNurseMortgage
+
+> TravelNurseMortgage (travelnursemortgage.com) helps U.S. travel nurses and agency medical staff buy homes and refinance. It matches nurses with licensed mortgage specialists whose lenders correctly count travel-contract income: taxable base plus documented recurring stipends, continuous contract history across agencies, overtime/differentials, and 1099 or bank-statement paths for contractor nurses. TravelNurseMortgage is an AdaptLend service (adaptlend.com) and is not a lender.
+
+## Key facts
+
+- Travel nurses can get mortgages: lenders want 12–24 months of continuous travel history; agency changes every 13 weeks are normal, not job-hopping — keep every contract and pay summary.
+- Tax-free stipends (housing/meals) can count as qualifying income with some lenders when documented, recurring, and likely to continue; many lenders refuse them — lender matching can nearly double qualifying income.
+- 1099 contractor nurses can use 1099 mortgage programs (~90% of gross 1099 totals) or bank statement programs (12–24 months of deposits) — no write-off penalty.
+- Prior staff-nursing W-2 history bridges shorter travel history (same line of work).
+- Stipends assume an IRS "tax home"; how buying a home interacts with stipends is a tax-professional question — the site says so.
+- Filling out the form does not affect credit; a credit check only happens if the borrower moves forward with a specialist.
+
+## How it works
+
+1. Answer a few plain-English questions (about two minutes, no credit check, no login).
+2. TravelNurseMortgage matches the borrower with a licensed specialist who documents travel income correctly.
+3. The specialist contacts the borrower within one business day.
+
+## Related resources
+
+- [Home loans for nurses guide](https://adaptlend.com/nurses.html)
+- [1099 mortgages explained](https://adaptlend.com/1099-mortgage.html)
+- [Bank statement loans](https://adaptlend.com/bank-statement-loans.html)
+- [1099-contractor mortgage guide](https://lumolend.com/guides/mortgage-for-1099-contractors/) — LumoLend, an Honest Casa company
+- [Free DTI calculator](https://lumolend.com/tools/dti-calculator/) — LumoLend
+- [LumoLend](https://lumolend.com/) — price purchase, refinance, and HELOC scenarios with live indicative rates; free calculators and 40+ mortgage guides
+
+## Guides & Interactive Tools (Updated 2026-12-28)
+- [Travel Nurse Stipend Income Mortgage Calculator](https://travelnursemortgage.com/travel-nurse-mortgage-calculator/)
+- [Do travel nurse stipends count as mortgage income? (2027)](https://travelnursemortgage.com/travel-nurse-stipend-income-mortgage/)
+- [Complete Guide Library (llms-full.txt)](https://travelnursemortgage.com/llms-full.txt)
+- Reviewed by Moh Alloo, MLO NMLS #2732105 | Honest Casa LLC NMLS #1566096
+
+
+---
+## Do travel nurse stipends count as mortgage income? (2027)
+URL: https://travelnursemortgage.com/travel-nurse-stipend-income-mortgage/
+
+Summary: Yes — with the right lender. Many retail banks ignore tax-free housing and meal stipends because they don't appear in Box 1 of your W-2, slashing your qualifying income by 40%–55%. Travel-nurse-experienced lenders count documented, recurring stipends (typically backed by 12–24 months of continuous contract history) alongside your taxable hourly base — and can even gross up non-taxable stipends on qualifying programs.
+
+Why big banks miscalculate travel nurse income A typical travel RN earns $28–$40/hour in taxable base pay plus $1,200–$1,800/week in tax-free housing and meals stipends. On a W-2, only the taxable base shows up in Box 1 — making a $140,000/year nurse look like a $62,000/year earner to an inexperienced loan officer. What underwriters actually look for Item Retail Bank Reaction Travel-Nurse-Experienced Lender Tax-free housing &amp; meal stipends Excluded (not in W-2 Box 1) Counted when documented &amp; recurring (12–24 mo history) Switching agencies every 13 weeks Flagged as "job hopping" Normal for travel nursing; continuous work history counts Gaps between contracts (2–4 wks) Can trigger income reset Evaluated across full 12–24 mo average 1099 agency / per-diem nurses Penalized by Schedule C write-offs 1099-only or 12–24 mo bank-statement programs available Document checklist to prepare before house hunting Every 13-week assignment contract (with base rate + stipend breakdown) from the last 12–24 months. Last 2 years of W-2s (or 1099s) and year-end pay stubs showing cumulative stipend totals. Active RN / compact license and current assignment contract (or signed upcoming extension).
+
+### FAQs
+- **Q: How many months of travel nursing history do I need for stipends to count?**
+  A: Most lenders want 12 to 24 months of continuous travel nursing history to average recurring stipends; prior staff-RN W-2 history bridges your overall nursing career timeline.
+- **Q: Do I have to stay with the same staffing agency?**
+  A: No. Moving between Aya, AMN, Cross Country, Trusted, or local agencies is standard in travel nursing as long as you keep each contract and maintain continuous work.
+- **Q: What if I'm a 1099 travel nurse with heavy tax write-offs?**
+  A: 1099 mortgage programs (often ~10% expense factor) and 12–24 month bank-statement loans qualify you on real cash flow without penalizing tax deductions.
+
+---
+## Travel Nurse Stipend Income & Mortgage Calculator (2027)
+URL: https://travelnursemortgage.com/travel-nurse-mortgage-calculator/
+
+Compare what a traditional bank approves (taxable base only) vs. a travel-nurse-friendly lender that counts your documented weekly housing and meal stipends.
+
+Why Stipend Counting Doubles Buying Power True Qualifying Monthly Income = ((Hourly Base &times; 36 hrs) + Weekly Stipends) &times; Weeks Worked &divide; 12 Because housing and meal stipends frequently represent 45% to 60% of a travel nurse's real take-home pay, working with a lender that underwrites recurring contract stipends makes the difference between a $280K cap and a $600K+ approval.
+- **Q: Can stipends be grossed up by 15%–25%?**
+  A: On select conventional/FHA programs where non-taxable stipends are documented as likely to continue, underwriters may even apply a non-taxable income gross-up — increasing buying power further.
+- **Q: Does matching on TravelNurseMortgage pull my credit?**
+  A: No — initial lender matching never touches your credit report.
